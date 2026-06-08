@@ -3,9 +3,9 @@
 *Plugin Name: Dashboard Access Denied
 *Author: Gulshan Chauhan
 *Author URI: https://www.wordpress.com
-*Description: Dashboard Access Denied for users
+*Description: A lightweight WordPress plugin that restricts dashboard access and hides the admin bar for subscribers and non-editor users.
 *Plugin URI:  https://github.com/gulshanbasouli/access-denied-wordpress
-Version: 0.1
+Version: 1.0.0
 */
 
 // Remove Admin access for subscribers
@@ -24,10 +24,17 @@ add_action( 'after_setup_theme', 'LIDisabled' );
 /**
  * Redirect back to homepage
  */
-function LIRedirect(){
-    if ( ! defined('DOING_AJAX') && ! current_user_can('edit_posts') && DOING_AJAX) {
-        wp_redirect( site_url() );
-        exit;      
+function LIRedirect() {
+
+    if (
+        ! current_user_can( 'edit_posts' ) &&
+        !( defined( 'DOING_AJAX' ) && DOING_AJAX )
+    ) {
+
+        wp_redirect( home_url() );
+        exit;
+
     }
+
 }
-add_action( 'admin_init', 'LIRedirect()' );
+add_action( 'admin_init', 'LIRedirect' );
